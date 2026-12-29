@@ -3,6 +3,8 @@ import { AppShell } from './components/layout/AppShell';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { OverviewPage } from './pages/OverviewPage';
+import { ProjectsPage } from './pages/ProjectsPage';
 
 function PlaceholderPage({ title }) {
   return (
@@ -24,8 +26,8 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route element={<AppShell />}>
-            <Route path="/" element={<PlaceholderPage title="Overview" />} />
-            <Route path="/projects" element={<PlaceholderPage title="Projects" />} />
+            <Route path="/" element={<OverviewPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/tasks" element={<PlaceholderPage title="Tasks & Kanban Board" />} />
             <Route path="/calendar" element={<PlaceholderPage title="Calendar" />} />
             <Route path="/team" element={<PlaceholderPage title="Team" />} />
