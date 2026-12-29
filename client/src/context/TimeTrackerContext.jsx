@@ -71,4 +71,3 @@ export function useTimeTracker() {
   if (!ctx) throw new Error('useTimeTracker must be used within TimeTrackerProvider');
   return ctx;
 }
-
