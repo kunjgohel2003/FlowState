@@ -5,6 +5,7 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { TasksPage } from './pages/TasksPage';
 
 function PlaceholderPage({ title }) {
   return (
@@ -28,7 +29,7 @@ export default function App() {
           <Route element={<AppShell />}>
             <Route path="/" element={<OverviewPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/tasks" element={<PlaceholderPage title="Tasks & Kanban Board" />} />
+            <Route path="/tasks" element={<TasksPage />} />
             <Route path="/calendar" element={<PlaceholderPage title="Calendar" />} />
             <Route path="/team" element={<PlaceholderPage title="Team" />} />
             <Route path="/notifications" element={<PlaceholderPage title="Notifications" />} />
