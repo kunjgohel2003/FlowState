@@ -24,10 +24,16 @@ export function createApp() {
   app.set('trust proxy', 1);
 
   // Security & performance middlewares
+  const allowedOrigins = env.CLIENT_URL.split(',').map((o) => o.trim());
   app.use(helmet());
   app.use(
     cors({
-      origin: env.CLIENT_URL,
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        return callback(new Error('Not allowed by CORS'));
+      },
       credentials: true,
     })
   );
