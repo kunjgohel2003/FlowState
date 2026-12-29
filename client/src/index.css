@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: #f8f7fc;
+  --surface: #ffffff;
+  --surface-2: #f1effa;
+  --surface-3: #e5e0f5;
+  --ink: #161224;
+  --muted: #6b6580;
+  --line: #e6e1f4;
+  --accent: #7c3aed;
+  --accent-ink: #ffffff;
+  --purple: #a78bfa;
+  --orange: #f59e0b;
+  --green: #10b981;
+  --red: #e11d48;
+  --shadow: 0 10px 28px rgba(22, 18, 36, 0.08);
+}
+
+[data-theme='dark'] {
+  --bg: #0d0b16;
+  --surface: #151224;
+  --surface-2: #1f1a33;
+  --surface-3: #2a2444;
+  --ink: #f5f3ff;
+  --muted: #a69ec4;
+  --line: #2a2442;
+  --accent: #8b5cf6;
+  --accent-ink: #ffffff;
+  --purple: #c4b5fd;
+  --orange: #fbbf24;
+  --green: #34d399;
+  --red: #fb7185;
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
