@@ -6,17 +6,12 @@ import { RegisterPage } from './pages/RegisterPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { TasksPage } from './pages/TasksPage';
-
-function PlaceholderPage({ title }) {
-  return (
-    <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-xs">
-      <h1 className="text-xl font-extrabold">{title}</h1>
-      <p className="mt-1 text-sm text-[var(--muted)]">
-        Connected to AppShell &amp; MongoDB Atlas APIs. Ready for full view implementation.
-      </p>
-    </div>
-  );
-}
+import { CalendarPage } from './pages/CalendarPage';
+import { TeamPage } from './pages/TeamPage';
+import { NotificationsPage } from './pages/NotificationsPage';
+import { HelpPage } from './pages/HelpPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export default function App() {
   return (
@@ -30,12 +25,12 @@ export default function App() {
             <Route path="/" element={<OverviewPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/tasks" element={<TasksPage />} />
-            <Route path="/calendar" element={<PlaceholderPage title="Calendar" />} />
-            <Route path="/team" element={<PlaceholderPage title="Team" />} />
-            <Route path="/notifications" element={<PlaceholderPage title="Notifications" />} />
-            <Route path="/help" element={<PlaceholderPage title="Help & support" />} />
-            <Route path="/profile" element={<PlaceholderPage title="Profile" />} />
-            <Route path="/settings" element={<PlaceholderPage title="Settings" />} />
+            <Route path="/calendar" element={<CalendarPage />} />
+            <Route path="/team" element={<TeamPage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
+            <Route path="/help" element={<HelpPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
           </Route>
         </Route>
 
