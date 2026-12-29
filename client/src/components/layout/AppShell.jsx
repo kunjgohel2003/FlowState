@@ -8,7 +8,7 @@ export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <Sidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}
@@ -16,7 +16,11 @@ export function AppShell() {
         setMobileOpen={setMobileOpen}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div
+        className={`flex min-h-screen min-w-0 flex-col ${
+          collapsed ? 'lg:pl-[74px]' : 'lg:pl-[232px]'
+        }`}
+      >
         <Header onOpenMobileMenu={() => setMobileOpen(true)} />
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <div className="mx-auto max-w-7xl">
@@ -27,4 +31,3 @@ export function AppShell() {
     </div>
   );
 }
-
