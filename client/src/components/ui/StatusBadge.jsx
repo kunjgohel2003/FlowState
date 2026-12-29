@@ -1,13 +1,10 @@
 const STYLES = {
-  // Health
   'On track': 'bg-[var(--green)]/12 text-[var(--green)] border-[var(--green)]/25',
   'At risk': 'bg-[var(--red)]/12 text-[var(--red)] border-[var(--red)]/25',
   'On hold': 'bg-[var(--orange)]/12 text-[var(--orange)] border-[var(--orange)]/25',
-  // Priority
   High: 'bg-[var(--red)]/12 text-[var(--red)] border-[var(--red)]/25',
   Medium: 'bg-[var(--orange)]/12 text-[var(--orange)] border-[var(--orange)]/25',
   Low: 'bg-[var(--green)]/12 text-[var(--green)] border-[var(--green)]/25',
-  // Status
   Active: 'bg-[var(--accent)]/12 text-[var(--accent)] border-[var(--accent)]/25',
   'In progress': 'bg-[var(--accent)]/12 text-[var(--accent)] border-[var(--accent)]/25',
   Review: 'bg-sky-500/12 text-sky-500 border-sky-500/25',
