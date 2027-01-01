@@ -1,21 +1,45 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext(null);
+
+function resolveMode(mode) {
+  if (mode === 'system') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return mode === 'dark' ? 'dark' : 'light';
+}
+
+function applyThemeToDom(resolved) {
+  document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.style.colorScheme = resolved;
+}
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
     return localStorage.getItem('flowstate-theme') || 'system';
   });
 
-  const [resolvedTheme, setResolvedTheme] = useState('light');
+  const [resolvedTheme, setResolvedTheme] = useState(() => {
+    const initial = localStorage.getItem('flowstate-theme') || 'system';
+    return resolveMode(initial);
+  });
+
+  const setTheme = useCallback((mode) => {
+    const normalized = mode === 'dark' || mode === 'light' || mode === 'system' ? mode : 'system';
+    localStorage.setItem('flowstate-theme', normalized);
+    setThemeState(normalized);
+    const next = resolveMode(normalized);
+    setResolvedTheme(next);
+    applyThemeToDom(next);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
 
     const apply = () => {
-      const next = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+      const next = resolveMode(theme);
       setResolvedTheme(next);
-      document.documentElement.setAttribute('data-theme', next);
+      applyThemeToDom(next);
     };
 
     apply();
@@ -24,15 +48,14 @@ export function ThemeProvider({ children }) {
     return () => media.removeEventListener('change', apply);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setThemeState((prev) => {
-      if (prev === 'system') return resolvedTheme === 'dark' ? 'light' : 'dark';
-      return prev === 'dark' ? 'light' : 'dark';
-    });
-  };
+  const toggleTheme = useCallback(() => {
+    const next = resolvedTheme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    return next;
+  }, [resolvedTheme, setTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme: setThemeState, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
