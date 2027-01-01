@@ -24,8 +24,10 @@ export function useMarkNotificationRead() {
   const wsId = activeWorkspace?._id;
 
   return useMutation({
-    mutationFn: async (notificationId) => {
-      await api.patch(`/workspaces/${wsId}/notifications/${notificationId}/read`);
+    mutationFn: async (arg) => {
+      const notificationId = typeof arg === 'string' ? arg : arg.notificationId;
+      const read = typeof arg === 'object' && typeof arg.read === 'boolean' ? arg.read : true;
+      await api.patch(`/workspaces/${wsId}/notifications/${notificationId}/read`, { read });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notifications', wsId] });
@@ -46,6 +48,23 @@ export function useMarkAllNotificationsRead() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notifications', wsId] });
       notify('All notifications marked as read');
+    },
+  });
+}
+
+export function useClearReadNotifications() {
+  const { activeWorkspace } = useAuth();
+  const { notify } = useToast();
+  const queryClient = useQueryClient();
+  const wsId = activeWorkspace?._id;
+
+  return useMutation({
+    mutationFn: async () => {
+      await api.delete(`/workspaces/${wsId}/notifications/read`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['notifications', wsId] });
+      notify('Read notifications cleared');
     },
   });
 }
