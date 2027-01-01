@@ -28,13 +28,14 @@ export const markAllRead = asyncHandler(async (req, res) => {
 });
 
 export const markOneRead = asyncHandler(async (req, res) => {
+  const nextRead = typeof req.body?.read === 'boolean' ? req.body.read : true;
   const notification = await Notification.findOneAndUpdate(
     {
       _id: req.params.notificationId,
       workspace: req.workspace._id,
       recipient: req.user._id,
     },
-    { read: true },
+    { read: nextRead },
     { new: true }
   );
 
@@ -43,4 +44,14 @@ export const markOneRead = asyncHandler(async (req, res) => {
   }
 
   res.status(200).json({ success: true, data: notification });
+});
+
+export const clearReadNotifications = asyncHandler(async (req, res) => {
+  await Notification.deleteMany({
+    workspace: req.workspace._id,
+    recipient: req.user._id,
+    read: true,
+  });
+
+  res.status(200).json({ success: true, message: 'Read notifications cleared' });
 });
