@@ -6,7 +6,6 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 
 import { env } from './config/env.js';
-import { apiLimiter } from './middlewares/rateLimiter.js';
 import { notFound } from './middlewares/notFound.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import authRoutes from './routes/auth.routes.js';
@@ -45,9 +44,6 @@ export function createApp() {
   if (env.NODE_ENV !== 'test') {
     app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
   }
-
-  // Apply rate limiting to all API routes
-  app.use('/api', apiLimiter);
 
   // Routes
   app.use('/api/health', healthRoutes);

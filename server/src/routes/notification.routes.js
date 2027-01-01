@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import {
+  clearReadNotifications,
   listNotifications,
   markAllRead,
   markOneRead,
@@ -12,6 +13,7 @@ router.use(protect);
 
 router.get('/', requireWorkspaceRole(), listNotifications);
 router.patch('/read-all', requireWorkspaceRole(), markAllRead);
+router.delete('/read', requireWorkspaceRole(), clearReadNotifications);
 router.patch('/:notificationId/read', requireWorkspaceRole(), markOneRead);
 
 export default router;
