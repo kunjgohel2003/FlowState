@@ -38,10 +38,16 @@ function makeSlug(name) {
   return `${base}-${suffix}`;
 }
 
-async function issueAuthTokens(user, res) {
+async function issueAuthTokens(user, res, { preservePrev = false } = {}) {
   const accessToken = signAccessToken(user._id.toString());
   const refreshToken = signRefreshToken(user._id.toString());
 
+  if (!preservePrev && user.refreshTokenHash) {
+    user.prevRefreshTokenHash = user.refreshTokenHash;
+  }
+  if (user.prevRefreshTokenHash) {
+    user.prevRefreshTokenExpiresAt = new Date(Date.now() + 30 * 1000);
+  }
   user.refreshTokenHash = hashToken(refreshToken);
   await user.save({ validateBeforeSave: false });
 
@@ -114,13 +120,28 @@ export const refresh = asyncHandler(async (req, res) => {
   }
 
   const decoded = verifyRefreshToken(token);
-  const user = await User.findById(decoded.sub).select('+refreshTokenHash');
+  const user = await User.findById(decoded.sub).select(
+    '+refreshTokenHash +prevRefreshTokenHash +prevRefreshTokenExpiresAt'
+  );
 
-  if (!user || !user.refreshTokenHash || user.refreshTokenHash !== hashToken(token)) {
+  const incomingHash = hashToken(token);
+  const matchesCurrent = Boolean(
+    user?.refreshTokenHash && user.refreshTokenHash === incomingHash
+  );
+  const matchesGrace = Boolean(
+    user?.prevRefreshTokenHash &&
+      user.prevRefreshTokenHash === incomingHash &&
+      user.prevRefreshTokenExpiresAt &&
+      user.prevRefreshTokenExpiresAt > new Date()
+  );
+
+  if (!user || (!matchesCurrent && !matchesGrace)) {
     throw new AppError('Invalid or expired refresh token', 401);
   }
 
-  const accessToken = await issueAuthTokens(user, res);
+  const accessToken = await issueAuthTokens(user, res, {
+    preservePrev: matchesGrace && !matchesCurrent,
+  });
 
   res.status(200).json({
     success: true,
@@ -133,7 +154,13 @@ export const logout = asyncHandler(async (req, res) => {
   if (token) {
     try {
       const decoded = verifyRefreshToken(token);
-      await User.findByIdAndUpdate(decoded.sub, { $unset: { refreshTokenHash: 1 } });
+      await User.findByIdAndUpdate(decoded.sub, {
+        $unset: {
+          refreshTokenHash: 1,
+          prevRefreshTokenHash: 1,
+          prevRefreshTokenExpiresAt: 1,
+        },
+      });
     } catch {
       // Ignore invalid token on logout; still clear cookie
     }

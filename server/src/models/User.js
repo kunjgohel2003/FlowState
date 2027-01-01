@@ -75,6 +75,14 @@ const userSchema = new mongoose.Schema(
       type: String,
       select: false,
     },
+    prevRefreshTokenHash: {
+      type: String,
+      select: false,
+    },
+    prevRefreshTokenExpiresAt: {
+      type: Date,
+      select: false,
+    },
   },
   { timestamps: true }
 );
