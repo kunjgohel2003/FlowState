@@ -35,8 +35,8 @@ const SettingsPage = lazy(() =>
 
 function RouteFallback() {
   return (
-    <div className="flex items-center justify-center py-20 text-xs font-semibold text-[var(--muted)]">
-      Loading view...
+    <div className="fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-transparent">
+      <div className="fs-progress-glide h-full w-1/3 rounded-full bg-gradient-to-r from-violet-600 via-indigo-400 to-sky-400" />
     </div>
   );
 }

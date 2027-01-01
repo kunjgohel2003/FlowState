@@ -282,7 +282,9 @@ export function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) 
           {!isCollapsed && (
             <>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[13px] font-bold text-white">{user?.name || 'User'}</div>
+                <div className="truncate text-[13px] font-bold capitalize text-white">
+                  {user?.name || 'User'}
+                </div>
                 <div className="truncate text-[11px] text-[#b4aec9]">
                   {user?.roleTitle || 'Team Member'}
                 </div>

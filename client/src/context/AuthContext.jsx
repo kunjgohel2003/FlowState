@@ -1,9 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api, setAccessToken } from '../lib/api';
+import { api, refreshAccessToken, setAccessToken } from '../lib/api';
+import { useTheme } from './ThemeContext';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  const { setTheme } = useTheme();
   const [user, setUser] = useState(null);
   const [workspaces, setWorkspaces] = useState([]);
   const [activeWorkspace, setActiveWorkspace] = useState(null);
@@ -11,16 +13,17 @@ export function AuthProvider({ children }) {
 
   const hydrateSession = useCallback(async () => {
     try {
-      const refreshRes = await api.post('/auth/refresh');
-      const token = refreshRes.data?.data?.accessToken;
+      const token = await refreshAccessToken();
       if (token) {
-        setAccessToken(token);
         const meRes = await api.get('/auth/me');
         const userData = meRes.data?.data?.user;
         const wsList = meRes.data?.data?.workspaces || [];
         setUser(userData);
         setWorkspaces(wsList);
         setActiveWorkspace(wsList[0] || null);
+        if (userData?.theme) {
+          setTheme(userData.theme);
+        }
       }
     } catch {
       setAccessToken(null);
@@ -30,7 +33,7 @@ export function AuthProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [setTheme]);
 
   useEffect(() => {
     hydrateSession();
@@ -43,6 +46,7 @@ export function AuthProvider({ children }) {
     setUser(u);
     setWorkspaces(ws || []);
     setActiveWorkspace(ws?.[0] || null);
+    setTheme(u?.theme || 'system');
     return u;
   };
 
@@ -53,6 +57,7 @@ export function AuthProvider({ children }) {
     setUser(u);
     setWorkspaces(ws || []);
     setActiveWorkspace(ws?.[0] || null);
+    setTheme(u?.theme || 'system');
     return u;
   };
 
