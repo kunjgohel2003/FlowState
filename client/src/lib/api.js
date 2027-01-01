@@ -13,6 +13,22 @@ export function getAccessToken() {
   return accessToken;
 }
 
+export function refreshAccessToken() {
+  if (!refreshPromise) {
+    refreshPromise = axios
+      .post(`${API_URL}/auth/refresh`, {}, { withCredentials: true })
+      .then((res) => {
+        const newToken = res.data?.data?.accessToken || null;
+        setAccessToken(newToken);
+        return newToken;
+      })
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+  return refreshPromise;
+}
+
 export const api = axios.create({
   baseURL: API_URL,
   withCredentials: true,
@@ -38,19 +54,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry && !isAuthRoute) {
       originalRequest._retry = true;
       try {
-        if (!refreshPromise) {
-          refreshPromise = axios
-            .post(`${API_URL}/auth/refresh`, {}, { withCredentials: true })
-            .then((res) => {
-              const newToken = res.data?.data?.accessToken;
-              setAccessToken(newToken);
-              return newToken;
-            })
-            .finally(() => {
-              refreshPromise = null;
-            });
-        }
-        const newToken = await refreshPromise;
+        const newToken = await refreshAccessToken();
         if (newToken) {
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
           return api(originalRequest);

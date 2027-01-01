@@ -3,7 +3,8 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root {
+:root,
+[data-theme='light'] {
   --bg: #f8f7fc;
   --surface: #ffffff;
   --surface-2: #f1effa;
@@ -58,4 +59,228 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-bar-grow {
+  transform-origin: bottom;
+  animation: barGrow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chart-bar {
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.48) 0%, rgba(167, 139, 250, 0.24) 100%);
+  transition: background 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.group:hover .chart-bar {
+  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.32);
+}
+
+.chart-bar.is-peak {
+  background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+}
+
+.group:hover .chart-bar.is-peak {
+  background: linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.42);
+}
+
+/* Global Prototype Dropdown Styling (Light & Dark Mode) */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  color-scheme: light;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6580' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 15px 15px;
+  padding-right: 32px;
+  text-overflow: ellipsis;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+[data-theme='dark'] select {
+  color-scheme: dark;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a69ec4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+select:hover:not(:disabled) {
+  border-color: rgba(124, 58, 237, 0.45);
+}
+
+[data-theme='dark'] select:hover:not(:disabled) {
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+select:focus,
+select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+}
+
+[data-theme='dark'] select:focus,
+[data-theme='dark'] select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.24);
+}
+
+select option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+@keyframes menuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-menu-pop {
+  transform-origin: top right;
+  animation: menuPop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fsFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+@keyframes fsOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fsOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fsRipple {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes fsWaveFlow {
+  0% {
+    stroke-dashoffset: 110;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -110;
+  }
+}
+
+@keyframes fsShimmerText {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fsProgressGlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes fsEqBar {
+  0%, 100% {
+    transform: scaleY(0.4);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.fs-loader-float {
+  animation: fsFloat 3.2s ease-in-out infinite;
+}
+
+.fs-orbit-cw {
+  animation: fsOrbitSpin 8s linear infinite;
+}
+
+.fs-orbit-ccw {
+  animation: fsOrbitReverse 12s linear infinite;
+}
+
+.fs-ripple {
+  animation: fsRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.fs-ripple-delayed {
+  animation: fsRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+
+.fs-wave-draw {
+  stroke-dasharray: 110;
+  animation: fsWaveFlow 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.fs-shimmer-text {
+  background-size: 220% auto;
+  animation: fsShimmerText 4s ease infinite;
+}
+
+.fs-progress-glide {
+  animation: fsProgressGlide 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.fs-eq-1 {
+  animation: fsEqBar 0.9s ease-in-out infinite;
+}
+
+.fs-eq-2 {
+  animation: fsEqBar 0.9s ease-in-out 0.18s infinite;
+}
+
+.fs-eq-3 {
+  animation: fsEqBar 0.9s ease-in-out 0.36s infinite;
 }
